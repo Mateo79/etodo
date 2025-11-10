@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - E-Todo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="login-header">
+        <h1>📅 Inscription 📅</h1>
+    </header>
+
+    <main class="login-container" id="registerContainer">
+        <form id="registerForm" class="login-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required placeholder="Votre pseudo">
+            </div>
+
+            <div class="form-group">
+                <label for="userType">Type of use</label>
+                <select id="userType" name="userType" required>
+                    <option value="">-- Select --</option>
+                    <option value="etudiant">Student</option>
+                    <option value="worker">Worker</option>
+                    <option value="projet_professionnel">Career plan</option>
+                    <option value="projet_personnel">Personal project</option>
+                    <option value="autre">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="registerEmail">Mail Adresse</label>
+                <input type="email" id="registerEmail" name="email" required placeholder="votre@email.com">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Telephone number</label>
+                <input type="tel" id="phone" name="phone" required placeholder="+33 6 12 34 56 78">
+            </div>
+
+            <div class="form-group">
+                <label for="registerPassword">Password</label>
+                <input type="password" id="registerPassword" name="password" required placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="btn-login">Create my account</button>
+        </form>
+    </main>
+
+    <footer class="login-footer">
+        <button id="goToLogin" class="btn-link">Already have an account? Log in</button>
+    </footer>
+
+    <script src="register.js"></script>
+</body>
+</html>

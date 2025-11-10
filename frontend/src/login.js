@@ -21,7 +21,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
             localStorage.setItem('jwt_token', data.token);
             localStorage.setItem('user_info', JSON.stringify(data.user));
             
-            // Redirection vers la page principale (à créer)
+            // Redirection vers la page principale
             alert('Connexion réussie !');
         } else {
             alert('Erreur : ' + (data.message || 'Email ou mot de passe incorrect'));

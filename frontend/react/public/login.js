@@ -12,11 +12,9 @@ document.getElementById('loginBtn').addEventListener('click', function() {
     // Simulation de connexion réussie
     alert('Connexion réussie !');
     
-    // Redirection vers le calendrier
     window.location.href = 'calendar.html';
 });
 
-// Bouton pour aller vers la page d'inscription
 document.getElementById('goToRegister').addEventListener('click', function() {
     window.location.href = 'register.html';
 });

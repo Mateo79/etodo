@@ -6,7 +6,6 @@ window.addEventListener('DOMContentLoaded', function() {
     console.log('Déconnexion réussie');
 });
 
-// Bouton retour au login
 document.getElementById('backToLogin').addEventListener('click', function() {
     window.location.href = 'login.html';
 });

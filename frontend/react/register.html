@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - E-Todo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="min-h-screen flex flex-col relative">
+        <!-- Image de fond floutée -->
+        <div class="absolute inset-0 z-0" style="
+            background-image: url('corse.png');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            filter: blur(8px);
+        "></div>
+        
+        <!-- Contenu -->
+        <div class="relative z-10 min-h-screen flex flex-col bg-white/80">
+            <header class="bg-white border-b-2 border-gray-200 p-8 text-center">
+                <h1 class="text-4xl font-semibold text-gray-800">📅 Inscription 📅</h1>
+            </header>
+
+            <main class="flex-1 flex justify-center items-center p-8">
+                <div class="bg-white p-12 rounded-lg shadow-lg w-full max-w-md border border-gray-300">
+                    <div class="mb-6">
+                        <label class="block mb-2 text-gray-800 font-medium text-sm">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            required
+                            placeholder="Votre pseudo"
+                            class="w-full p-3 border-2 border-gray-300 rounded-md text-base transition-all focus:outline-none focus:border-sky-300 focus:shadow-lg"
+                        />
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block mb-2 text-gray-800 font-medium text-sm">Type of use</label>
+                        <select
+                            id="userType"
+                            required
+                            class="w-full p-3 border-2 border-gray-300 rounded-md text-base transition-all focus:outline-none focus:border-sky-300 focus:shadow-lg cursor-pointer appearance-none bg-white"
+                            style="
+                                background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'12\' viewBox=\'0 0 12 12\'%3E%3Cpath fill=\'%23333\' d=\'M6 9L1 4h10z\'/%3E%3C/svg%3E');
+                                background-repeat: no-repeat;
+                                background-position: right 1rem center;
+                                padding-right: 2.5rem;
+                            "
+                        >
+                            <option value="">-- Select --</option>
+                            <option value="etudiant">Student</option>
+                            <option value="worker">Worker</option>
+                            <option value="projet_professionnel">Career plan</option>
+                            <option value="projet_personnel">Personal project</option>
+                            <option value="autre">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block mb-2 text-gray-800 font-medium text-sm">Mail Adresse</label>
+                        <input
+                            type="email"
+                            id="email"
+                            required
+                            placeholder="votre@email.com"
+                            class="w-full p-3 border-2 border-gray-300 rounded-md text-base transition-all focus:outline-none focus:border-sky-300 focus:shadow-lg"
+                        />
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block mb-2 text-gray-800 font-medium text-sm">Telephone number</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            required
+                            placeholder="+33 6 12 34 56 78"
+                            class="w-full p-3 border-2 border-gray-300 rounded-md text-base transition-all focus:outline-none focus:border-sky-300 focus:shadow-lg"
+                        />
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block mb-2 text-gray-800 font-medium text-sm">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            required
+                            placeholder="••••••••"
+                            class="w-full p-3 border-2 border-gray-300 rounded-md text-base transition-all focus:outline-none focus:border-sky-300 focus:shadow-lg"
+                        />
+                    </div>
+
+                    <button
+                        id="registerBtn"
+                        class="w-full mt-4 p-4 bg-white text-gray-800 border-2 border-gray-800 rounded-md text-base font-semibold transition-all hover:bg-sky-300 hover:text-white hover:border-sky-300 hover:-translate-y-1 hover:shadow-lg active:translate-y-0"
+                    >
+                        Create my account
+                    </button>
+                </div>
+            </main>
+
+            <footer class="bg-white border-t-2 border-gray-200 p-6 text-center">
+                <button
+                    id="goToLogin"
+                    class="bg-transparent border-none text-gray-600 text-sm cursor-pointer p-2 transition-colors hover:text-sky-300"
+                >
+                    Already have an account? Log in
+                </button>
+            </footer>
+        </div>
+    </div>
+
+    <script src="register.js"></script>
+</body>
+</html>

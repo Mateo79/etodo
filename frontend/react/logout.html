@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Au revoir - E-Todo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="min-h-screen flex flex-col relative">
+        <!-- Image de fond floutée -->
+        <div class="absolute inset-0 z-0" style="
+            background-image: url('corse.png');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            filter: blur(8px);
+        "></div>
+        
+        <!-- Contenu -->
+        <div class="relative z-10 min-h-screen flex flex-col bg-white/80">
+            <header class="bg-white border-b-2 border-gray-200 p-8 text-center">
+                <h1 class="text-4xl font-semibold text-gray-800">📅 E-Todo 📅</h1>
+            </header>
+
+            <main class="flex-1 flex justify-center items-center p-8">
+                <div class="bg-white p-12 rounded-lg shadow-lg border border-gray-300 text-center">
+                    <h2 class="text-3xl text-gray-800 mb-4">Bonne continuation dans vos projets ! 🚀</h2>
+                    <p class="text-gray-600 mb-8 text-lg">Merci d'avoir utilisé E-Todo</p>
+                    <button
+                        id="backToLogin"
+                        class="w-full p-4 bg-white text-gray-800 border-2 border-gray-800 rounded-md text-base font-semibold transition-all hover:bg-sky-300 hover:text-white hover:border-sky-300 hover:-translate-y-1 hover:shadow-lg active:translate-y-0"
+                    >
+                        Retour au login
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="logout.js"></script>
+</body>
+</html>

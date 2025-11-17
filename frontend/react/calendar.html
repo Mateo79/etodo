@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendrier - E-Todo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="min-h-screen flex flex-col relative">
+        <!-- Image de fond floutée -->
+        <div class="absolute inset-0 z-0" style="
+            background-image: url('corse.png');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            filter: blur(8px);
+        "></div>
+        
+        <!-- Contenu -->
+        <div class="relative z-10 min-h-screen flex flex-col bg-white/80">
+            <header class="bg-white border-b-2 border-gray-200 p-8 text-center">
+                <h1 class="text-4xl font-semibold text-gray-800">📅 E-Todo Calendar 📅</h1>
+            </header>
+
+            <main class="flex-1 flex justify-center items-center p-8">
+                <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-4xl border border-gray-300">
+                    <!-- Année -->
+                    <div class="text-center mb-6">
+                        <h2 id="year" class="text-3xl font-bold text-gray-800"></h2>
+                    </div>
+
+                    <!-- Mois avec flèches -->
+                    <div class="flex items-center justify-center gap-8 mb-6">
+                        <button
+                            id="prevMonth"
+                            class="p-2 rounded-md border-2 border-gray-800 hover:bg-sky-300 hover:border-sky-300 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m15 18-6-6 6-6"/>
+                            </svg>
+                        </button>
+                        
+                        <h3 id="month" class="text-2xl font-semibold text-gray-800 min-w-[150px] text-center"></h3>
+                        
+                        <button
+                            id="nextMonth"
+                            class="p-2 rounded-md border-2 border-gray-800 hover:bg-sky-300 hover:border-sky-300 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m9 18 6-6-6-6"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Noms des jours de la semaine -->
+                    <div class="grid grid-cols-7 gap-2 mb-2">
+                        <div class="text-center font-semibold text-gray-700 p-2">Lun</div>
+                        <div class="text-center font-semibold text-gray-700 p-2">Mar</div>
+                        <div class="text-center font-semibold text-gray-700 p-2">Mer</div>
+                        <div class="text-center font-semibold text-gray-700 p-2">Jeu</div>
+                        <div class="text-center font-semibold text-gray-700 p-2">Ven</div>
+                        <div class="text-center font-semibold text-gray-700 p-2">Sam</div>
+                        <div class="text-center font-semibold text-gray-700 p-2">Dim</div>
+                    </div>
+
+                    <!-- Grille du calendrier -->
+                    <div id="calendarGrid" class="grid grid-cols-7 gap-2"></div>
+
+                    <!-- Bouton de déconnexion -->
+                    <div class="mt-8 text-center">
+                        <button
+                            id="logoutBtn"
+                            class="px-8 py-3 bg-white text-gray-800 border-2 border-gray-800 rounded-md text-base font-semibold transition-all hover:bg-sky-300 hover:text-white hover:border-sky-300 hover:-translate-y-1 hover:shadow-lg active:translate-y-0"
+                        >
+                            Se déconnecter
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="calendar.js"></script>
+</body>
+</html>

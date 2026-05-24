@@ -1,0 +1,13 @@
+node!node_modules
+.git
+.env
+*.log
+
+
+J'ai essayer de faire se que tu m'as demanderr avec docker : 
+heath@mateo:~/Epitech/B-WEB-101-LIL-1-1-etodo-6/react/Backend$ docker-compose ps
+WARN[0000] /home/heath/Epitech/B-WEB-101-LIL-1-1-etodo-6/react/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+NAME            IMAGE       COMMAND                  SERVICE   CREATED          STATUS         PORTS
+react-mysql-1   mysql:8.0   "docker-entrypoint.s…"   mysql     11 seconds ago   Up 4 seconds   0.0.0.0:3306->3306/tcp, [::]:3306->3306/tcp
+heath@mateo:~/Epitech/B-WEB-101-LIL-1-1-etodo-6/react/Backend$ docker exec -it etodo-db mysql -u root -p
+Error response from daemon: No such container: etodo-db

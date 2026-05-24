@@ -1,0 +1,56 @@
+/node_modules
+
+
+// src/App.jsx
+import { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { isAuthenticated } from './utils/auth';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import TodosPage from './pages/TodosPage';
+import Calendar from './components/Calendar';
+import LogoutPage from './pages/LogoutPage';
+
+const ProtectedRoute = ({ children }) => {
+  return isAuthenticated() ? children : <Navigate to="/login" />;
+};
+
+// 🔍 COMPOSANT DE TEST TEMPORAIRE — à garder pour vérifier Tailwind
+const TestTailwind = () => {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-sky-100 to-purple-100 flex items-center justify-center p-4">
+      <div className="bg-white p-8 rounded-xl shadow-lg border-2 border-gray-300 max-w-md w-full text-center">
+        <h1 className="text-3xl font-bold text-gray-800 mb-4">✅ Tailwind CSS Fonctionne !</h1>
+        <p className="text-gray-600 mb-6">Si tu vois ce style, tout est OK.</p>
+        <button className="px-6 py-3 bg-sky-500 text-white rounded-md font-semibold hover:bg-sky-600 transition transform hover:-translate-y-0.5">
+          Bouton avec hover & transition
+        </button>
+      </div>
+    </div>
+  );
+};
+
+function App() {
+  // 🔁 Décommente la ligne ci-dessous pour tester le vrai app
+  // return <TestTailwind />;
+
+  // ✅ Décommente celle-ci quand Tailwind marche
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/todos" element={
+          <ProtectedRoute><TodosPage /></ProtectedRoute>
+        } />
+        <Route path="/calendar" element={
+          <ProtectedRoute><Calendar /></ProtectedRoute>
+        } />
+        <Route path="/logout" element={<LogoutPage />} />
+        <Route path="*" element={<Navigate to={isAuthenticated() ? "/todos" : "/login"} />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
